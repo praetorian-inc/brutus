@@ -4,16 +4,40 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+      day: "monday"
+    cooldown:
+      default-days: 7
+      exclude:
+        - "praetorian-inc/public-workflows*"
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "ci(deps)"
     labels:
       - "dependencies"
       - "ci"
+    groups:
+      public-workflows:
+        patterns:
+          - "praetorian-inc/public-workflows*"
+      third-party-actions-minor-patch:
+        patterns:
+          - "*"
+        exclude-patterns:
+          - "praetorian-inc/public-workflows*"
+        update-types:
+          - "minor"
+          - "patch"
+      third-party-actions-major:
+        patterns:
+          - "*"
+        exclude-patterns:
+          - "praetorian-inc/public-workflows*"
+        update-types:
+          - "major"
     ignore:
-      # Both leaderboard reusables are SHA-pinned to commits whose
-      # job_workflow_ref is on the LeaderboardMetricsRole IAM trust list.
-      # Auto-bumping either breaks OIDC AssumeRole (metrics silently stop)
-      # unless the new SHA is added to the trust first via the ENG-4164
-      # runbook, so both must be rolled manually — not by dependabot.
-      # (See #229, which broke the metrics pin exactly this way.)
+      # Leaderboard reusables are SHA-pinned to commits allow-listed by an
+      # external OIDC trust policy. Auto-bumping breaks OIDC AssumeRole until
+      # the new SHA is added to the trust list first — roll manually.
       - dependency-name: "praetorian-inc/public-workflows/.github/workflows/leaderboard-metrics.yml"
       - dependency-name: "praetorian-inc/public-workflows/.github/workflows/leaderboard-backfill.yml"
 

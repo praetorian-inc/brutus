@@ -29,7 +29,7 @@ import (
 
 const (
 	// DefaultModel is the default Claude model to use
-	DefaultModel = "claude-3-haiku-20240307"
+	DefaultModel = "claude-haiku-4-5-20251001"
 	// DefaultEndpoint is the Claude API endpoint
 	DefaultEndpoint = "https://api.anthropic.com/v1/messages"
 	// DefaultTimeout is the default request timeout

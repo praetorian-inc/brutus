@@ -33,6 +33,6 @@ permissions:
 
 jobs:
   graph:
-    uses: praetorian-inc/public-workflows/.github/workflows/graphify-graph.yml@df013e925b83509fc81697e01e04142b54cffb26  # v2.20.5
+    uses: praetorian-inc/public-workflows/.github/workflows/graphify-graph.yml@37bfa354a46a5613d422763dd312f6d00794149f  # v2.23.1
     permissions:
       contents: read

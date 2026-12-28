@@ -11,7 +11,7 @@ jobs:
     if: |
       github.event.pull_request.head.repo.full_name == github.repository &&
       (github.event_name != 'pull_request_review_comment' || contains(github.event.comment.body, '@gemini'))
-    uses: praetorian-inc/public-workflows/.github/workflows/gemini-code.yml@e0d3ae21790c8003be6e9003aef41ae48ff2f66d  # v2.21.23
+    uses: praetorian-inc/public-workflows/.github/workflows/gemini-code.yml@37bfa354a46a5613d422763dd312f6d00794149f  # v2.23.1
     permissions:
       contents: read
       pull-requests: write

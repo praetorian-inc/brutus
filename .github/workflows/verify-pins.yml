@@ -11,6 +11,6 @@ permissions:
   contents: read
 jobs:
   verify:
-    uses: praetorian-inc/public-workflows/.github/workflows/verify-pins.yml@f970d6f759e1d18e547c7211d387213abcbfe68b  # v2.9.4
+    uses: praetorian-inc/public-workflows/.github/workflows/verify-pins.yml@37bfa354a46a5613d422763dd312f6d00794149f  # v2.23.1
     permissions:
       contents: read

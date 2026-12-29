@@ -385,7 +385,7 @@ func isValidAPIKey(apiKey string) bool {
 	}
 
 	// Create minimal request to check key validity
-	reqBody := `{"model":"claude-3-haiku-20240307","max_tokens":1,"messages":[{"role":"user","content":"Hi"}]}`
+	reqBody := `{"model":"claude-haiku-4-5-20251001","max_tokens":1,"messages":[{"role":"user","content":"Hi"}]}`
 
 	req, err := http.NewRequest("POST", "https://api.anthropic.com/v1/messages", strings.NewReader(reqBody))
 	if err != nil {

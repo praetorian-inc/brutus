@@ -207,3 +207,43 @@ func respondClaudeText(t *testing.T, w http.ResponseWriter, text string) {
 		t.Errorf("encode: %v", err)
 	}
 }
+
+// The CLI paths build the client without a model, so every request uses the
+// default. Retired models reject all requests, so pin the default to a current one.
+func TestClient_DefaultModelSentWhenUnset(t *testing.T) {
+	var models []string
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var body struct {
+			Model string `json:"model"`
+		}
+		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+			t.Errorf("decode request: %v", err)
+		}
+		models = append(models, body.Model)
+		respondClaudeText(t, w, `["admin"]`)
+	}))
+	defer server.Close()
+
+	analyzer := brutus.GetAnalyzerFactory("claude")(&brutus.LLMConfig{Enabled: true, Provider: "claude", APIKey: "k"})
+	client, ok := analyzer.(*Client)
+	if !ok {
+		t.Fatalf("factory returned %T, want *Client", analyzer)
+	}
+	client.Endpoint = server.URL
+
+	if _, err := client.Analyze(context.Background(), brutus.BannerInfo{Protocol: "ssh", Banner: "SSH-2.0-OpenSSH_8.9"}); err != nil {
+		t.Fatalf("Analyze: %v", err)
+	}
+	if _, err := client.ReadTerminalOutput(context.Background(), []byte("x")); err != nil {
+		t.Fatalf("ReadTerminalOutput: %v", err)
+	}
+
+	for _, got := range models {
+		if got != "claude-haiku-4-5-20251001" {
+			t.Errorf("request model = %q, want claude-haiku-4-5-20251001", got)
+		}
+	}
+	if len(models) != 2 {
+		t.Errorf("got %d requests, want 2", len(models))
+	}
+}
